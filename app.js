@@ -96,7 +96,7 @@ async function connectFirebase() {
           if (isAdmin) window.location.replace("./admin.html");
           else updateAccountUi();
         });
-      } else if (auth && !document.querySelector("#account-dialog").open) document.querySelector("#account-dialog").showModal();
+      } else if (auth && !document.querySelector("#account-dialog").open && !sessionStorage.getItem("mayha-dismissed-auth")) document.querySelector("#account-dialog").showModal();
     });
   } catch (error) {
     console.warn("Firebase could not be reached; running in local demo mode.", error);
@@ -213,6 +213,7 @@ function renderCourtCards() {
     selectCourt(button.dataset.court);
     document.querySelector("#book").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }));
+  if (window._reveal) holder.querySelectorAll(".court-card").forEach(el => { el.classList.add("will-enter"); window._reveal.observe(el); });
 }
 function selectCourt(court) {
   selectedCourt = court; selectedTime = null; clearBookingError();
@@ -288,7 +289,7 @@ tabKeys(document.querySelector(".court-tabs")); tabKeys(document.querySelector("
 document.querySelector("#contact-phone").addEventListener("input", () => { document.querySelector("#phone-error").classList.add("hidden"); document.querySelector("#phone-field").classList.remove("invalid"); });
 durationInput.addEventListener("change", () => { const keep = selectedTime; selectedTime = null; if (keep && slotState(keep).kind === "open") selectedTime = keep; clearBookingError(); renderSlots(); updateSummary(); });
 document.querySelector("#account-btn").addEventListener("click", showAccountDialog);
-document.querySelector("#auth-close").addEventListener("click", () => document.querySelector("#account-dialog").close());
+document.querySelector("#auth-close").addEventListener("click", () => { sessionStorage.setItem("mayha-dismissed-auth", "1"); document.querySelector("#account-dialog").close(); });
 document.querySelector("#account-close").addEventListener("click", () => document.querySelector("#account-dialog").close());
 document.querySelector("#sign-out-btn").addEventListener("click", () => auth.signOut().then(() => document.querySelector("#account-dialog").close()));
 /* Forgot password: Firebase emails a reset link. The message is the same whether or not the account exists. */
@@ -439,6 +440,13 @@ function initSite() {
   const hero = document.querySelector("#hero-art");
   loadPhoto(hero.dataset.photo, () => { hero.style.setProperty("--photo", `url('${hero.dataset.photo}')`); hero.classList.add("has-photo"); });
   COURTS.forEach(court => loadPhoto(court.photo, () => { renderCourtCards(); updateSummary(); }));
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window._reveal = new IntersectionObserver((entries, obs) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in-view"); obs.unobserve(e.target); } }); }, { threshold: 0.1 });
+    document.querySelectorAll(".hero-facts li, .steps article").forEach(el => { el.classList.add("will-enter"); window._reveal.observe(el); });
+    setTimeout(() => document.querySelectorAll(".will-enter:not(.in-view)").forEach(el => el.classList.add("in-view")), 2000);
+  }
+  const footerInstall = document.querySelector("#footer-install");
+  if (footerInstall) renderInstallCard(footerInstall);
 }
 setAuthMode(false);
 initSite();

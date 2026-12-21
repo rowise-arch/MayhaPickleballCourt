@@ -299,6 +299,11 @@ input,select{font-size:1rem}
 
 /* ---------- Get the app card + offline notice ---------- */
 .install-slot:empty{display:none}
+.footer-install-slot{grid-column:1/-1}
+.footer-install-slot .install-card{margin:0;border-color:#ffffff1a;background:rgba(255,255,255,.06)}
+.footer-install-slot .install-text{color:#d5e6f4}
+.footer-install-slot .install-text strong{color:#fff}
+.footer-install-slot .install-no{border-color:#ffffff26;color:#d5e6f4}
 .payment-submitted .install-card{margin:20px 0 0}
 .payment-submitted .install-card strong{font:700 0.9375rem/1.3 Outfit,sans-serif}
 .install-card{display:flex;align-items:center;gap:12px;margin:16px 0;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);color:var(--ink);text-align:left}
@@ -328,6 +333,19 @@ input,select{font-size:1rem}
 @media (prefers-reduced-motion:reduce){.theme-switch button{transition:none}}
 @media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])) .theme-switch button[aria-checked="true"]{background:#26384f;box-shadow:none}}
 :where(:root[data-theme="dark"]) .theme-switch button[aria-checked="true"]{background:#26384f;box-shadow:none}
+
+/* ---------- Scroll-triggered entrances ---------- */
+.will-enter{opacity:0;transform:translateY(16px);transition:opacity 420ms var(--ease-out),transform 420ms var(--ease-out)}
+.will-enter.in-view{opacity:1;transform:none}
+.hero-facts li.will-enter:nth-child(2){transition-delay:60ms}.hero-facts li.will-enter:nth-child(3){transition-delay:120ms}
+.court-card.will-enter:nth-child(2){transition-delay:60ms}.court-card.will-enter:nth-child(3){transition-delay:120ms}.court-card.will-enter:nth-child(4){transition-delay:180ms}
+.steps article.will-enter:nth-child(2){transition-delay:80ms}.steps article.will-enter:nth-child(3){transition-delay:160ms}
+@media(prefers-reduced-motion:reduce){.will-enter{opacity:1;transform:none;transition:none}}
+
+/* ---------- Slot selection micro-interaction ---------- */
+.slot.selected{animation:slot-pop 280ms var(--ease-out)}
+@keyframes slot-pop{0%{transform:scale(.93)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.slot.selected{animation:none}}
 
 /* ---------- Native feel on phones (mobile-native pass) ---------- */
 /* Controls never show the long-press copy/share callout; text that is content stays selectable. */
