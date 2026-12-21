@@ -96,7 +96,7 @@ async function connectFirebase() {
           if (isAdmin) window.location.replace("./admin.html");
           else updateAccountUi();
         });
-      } else if (!document.querySelector("#account-dialog").open) document.querySelector("#account-dialog").showModal();
+      } else if (auth && !document.querySelector("#account-dialog").open) document.querySelector("#account-dialog").showModal();
     });
   } catch (error) {
     console.warn("Firebase could not be reached; running in local demo mode.", error);
@@ -187,6 +187,12 @@ function courtVisual(court, extraClass = "") {
   const photo = loadedPhotos[info.photo] === true;
   return `<div class="court-visual ${photo ? "has-photo" : ""} ${extraClass}" ${photo ? `style="--photo:url('${info.photo}')"` : ""} aria-hidden="true"><i class="kitchen"></i><i class="net"></i><span>${court.replace("Court ", "")}</span></div>`;
 }
+function courtCard(court) {
+  const info = COURTS.find(item => item.name === court) || COURTS[0];
+  const photo = loadedPhotos[info.photo] === true;
+  if (!photo) return courtVisual(court);
+  return `<img class="court-card-photo" src="${info.photo}" alt="${court}" loading="lazy" />`;
+}
 function openHoursFor(court) {
   const key = courtKey(court);
   const taken = new Set(Object.entries(dayBookings[key] || {}).filter(([, row]) => occupiesSlot(row)).map(([saved]) => slots.find(time => timeKey(time) === saved)).filter(Boolean));
@@ -201,7 +207,7 @@ function renderCourtCards() {
   holder.innerHTML = COURTS.map(court => {
     const hours = known && !isClosedDate() ? openHoursFor(court.name) : null;
     const availability = isClosedDate() ? "Closed this day" : hours === null ? "Sign in to see open times" : hours ? `${hours} open hour${hours === 1 ? "" : "s"} on ${dayName}` : `Fully booked on ${dayName}`;
-    return `<article class="court-card">${courtVisual(court.name)}<div class="court-card-body"><div class="court-card-title"><h3>${court.name}</h3><span class="court-type">${court.type}</span></div><p class="court-availability">${availability}</p><p class="court-price">₱${rates.day}–₱${rates.night} per hour</p><button type="button" class="court-card-btn" data-court="${court.name}">Book ${court.name}</button></div></article>`;
+    return `<article class="court-card">${courtCard(court.name)}<div class="court-card-body"><div class="court-card-title"><h3>${court.name}</h3><span class="court-type">${court.type}</span></div><p class="court-availability">${availability}</p><p class="court-price">₱${rates.day}–₱${rates.night} per hour</p><button type="button" class="court-card-btn" data-court="${court.name}">Book ${court.name}</button></div></article>`;
   }).join("");
   holder.querySelectorAll(".court-card-btn").forEach(button => button.addEventListener("click", () => {
     selectCourt(button.dataset.court);

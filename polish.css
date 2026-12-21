@@ -38,10 +38,14 @@ input,select,.slot,.primary-link,.book-btn,.button,.admin-link,.day-chip,.cancel
 .court-art.has-photo{background:var(--photo) center/cover no-repeat}
 .court-art.has-photo>*{display:none}
 
+/* Court card photo */
+.court-card-photo{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+
 /* Booking card */
-.date-field{margin-bottom:22px}
+.date-field{margin-bottom:22px;position:relative}
 .field-label{display:block;margin-bottom:9px}
 .date-strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.date-field::after{content:"";position:absolute;right:0;top:0;bottom:8px;width:32px;pointer-events:none;background:linear-gradient(to right,transparent,var(--cream));opacity:1;transition:opacity 150ms ease}
 .day-chip{flex:0 0 60px;display:grid;justify-items:center;gap:1px;padding:9px 4px 8px;border:1px solid #bfd7e8;background:#fff;color:var(--ink);font-family:Outfit,sans-serif;cursor:pointer;scroll-snap-align:start}
 .day-chip span{font-size:0.75rem;font-weight:600;color:var(--muted)}
 .day-chip b{font-size:1.25rem;line-height:1.15;font-weight:700}
@@ -111,7 +115,7 @@ input,select,.slot,.primary-link,.book-btn,.button,.admin-link,.day-chip,.cancel
 .site-footer h3{margin:0 0 10px;font:600 0.75rem Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
 .site-footer p{margin:0 0 4px}
 .site-footer a{display:block;width:max-content;margin:0 0 4px;color:#fff;text-underline-offset:3px}
-.site-footer .footer-copy{grid-column:1/-1;margin-top:12px;padding-top:18px;border-top:1px solid #ffffff26;font-size:0.75rem;color:#a9c6e3}
+.site-footer .footer-copy{grid-column:1/-1;margin-top:12px;padding-top:18px;border-top:1px solid #ffffff26;font-size:0.75rem;color:#c0d8ef}
 
 /* Dialogs: enter 220ms, exit 150ms, from 96% scale */
 dialog{border-radius:var(--r-dialog);opacity:0;transform:scale(.96);transition:opacity 150ms var(--ease-out),transform 150ms var(--ease-out),overlay 150ms allow-discrete,display 150ms allow-discrete}
@@ -213,6 +217,7 @@ input,select{font-size:1rem}
   :where(:root:not([data-theme="light"])) .court-visual span{background:#fff;color:#14509a}
   :where(:root:not([data-theme="light"])) .court-art{background:#24496d}:where(:root:not([data-theme="light"])) .h1{background:#2d5f8c}:where(:root:not([data-theme="light"])) .h2{background:#1f4f7d}:where(:root:not([data-theme="light"])) .sun,:where(:root:not([data-theme="light"])) .ball{background:#c9e27a}
   :where(:root:not([data-theme="light"])) .booking-card,:where(:root:not([data-theme="light"])) .court-card,:where(:root:not([data-theme="light"])) .rates-card,:where(:root:not([data-theme="light"])) .mb-empty{background:var(--surface);border-color:var(--line)}
+  :where(:root:not([data-theme="light"])) .date-field::after{background:linear-gradient(to right,transparent,var(--surface))}
   :where(:root:not([data-theme="light"])) input,:where(:root:not([data-theme="light"])) select,:where(:root:not([data-theme="light"])) .payment-field input:not(.visually-hidden){background:var(--field);border-color:var(--line);color:var(--ink)}
   :where(:root:not([data-theme="light"])) .invalid input{background:#2a1714;border-color:#c0614c}
   :where(:root:not([data-theme="light"])) .court-tabs,:where(:root:not([data-theme="light"])) .rates-row{border-color:var(--line)}
@@ -260,6 +265,7 @@ input,select{font-size:1rem}
   :where(:root[data-theme="dark"]) .court-visual span{background:#fff;color:#14509a}
   :where(:root[data-theme="dark"]) .court-art{background:#24496d}:where(:root[data-theme="dark"]) .h1{background:#2d5f8c}:where(:root[data-theme="dark"]) .h2{background:#1f4f7d}:where(:root[data-theme="dark"]) .sun,:where(:root[data-theme="dark"]) .ball{background:#c9e27a}
   :where(:root[data-theme="dark"]) .booking-card,:where(:root[data-theme="dark"]) .court-card,:where(:root[data-theme="dark"]) .rates-card,:where(:root[data-theme="dark"]) .mb-empty{background:var(--surface);border-color:var(--line)}
+  :where(:root[data-theme="dark"]) .date-field::after{background:linear-gradient(to right,transparent,var(--surface))}
   :where(:root[data-theme="dark"]) input,:where(:root[data-theme="dark"]) select,:where(:root[data-theme="dark"]) .payment-field input:not(.visually-hidden){background:var(--field);border-color:var(--line);color:var(--ink)}
   :where(:root[data-theme="dark"]) .invalid input{background:#2a1714;border-color:#c0614c}
   :where(:root[data-theme="dark"]) .court-tabs,:where(:root[data-theme="dark"]) .rates-row{border-color:var(--line)}
